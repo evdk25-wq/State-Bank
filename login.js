@@ -1,21 +1,18 @@
 'use strict';
 
-/* 1. DOM SELECTORS — Accès centralisé au DOM */
 const DOMSelectors = {
-  /* Étapes */
+
   steps:       () => [1, 2, 3].map(i => document.getElementById(`step${i}`)),
   stepNodes:   () => [1, 2, 3].map(i => document.getElementById(`sn${i}`)),
   stepCircles: () => [1, 2, 3].map(i => document.getElementById(`sc${i}`)),
   stepLines:   () => [1, 2].map(i => document.getElementById(`sl${i}`)),
 
-  /* Header dynamique */
   eyebrow:  () => document.getElementById('formEyebrow'),
   title:    () => document.getElementById('formTitle'),
   sub:      () => document.getElementById('formSub'),
   secBadge: () => document.getElementById('secBadge'),
   secText:  () => document.getElementById('secBadgeText'),
 
-  /* Étape 1 */
   loginForm:  () => document.getElementById('loginForm'),
   iban:       () => document.getElementById('iban'),
   password:   () => document.getElementById('password'),
@@ -29,7 +26,6 @@ const DOMSelectors = {
   fb1:        () => document.getElementById('fb1'),
   attemptDots: () => [1, 2, 3].map(i => document.getElementById(`d${i}`)),
 
-  /* Étape 2 */
   otpBoxes:  () => [1, 2, 3, 4, 5, 6].map(i => document.getElementById(`o${i}`)),
   countdown: () => document.getElementById('countdown'),
   resendBtn: () => document.getElementById('resendBtn'),
@@ -41,7 +37,6 @@ const DOMSelectors = {
   langToggle: () => document.getElementById('langToggle'),
 };
 
-/* Internationalization */
 const TRANSLATIONS = {
   en: {
     brand_tagline: 'Online services',
@@ -62,7 +57,7 @@ const TRANSLATIONS = {
     forgot_link: 'Forgot password?',
     btn_signin: 'Sign in',
     device_name: 'Code sent by SMS',
-    device_meta: '+32 ••• ••• •78 — expires in {time}',
+    device_meta: '+32 ••• ••• •78 - expires in {time}',
     device_status: 'Active',
     otp_label: '6-digit code',
     otp_hint: "Didn't receive a code?",
@@ -101,7 +96,7 @@ const TRANSLATIONS = {
     forgot_link: 'Mot de passe oublié ?',
     btn_signin: 'Se connecter',
     device_name: 'Code envoyé par SMS',
-    device_meta: '+32 ••• ••• •78 — expire dans {time}',
+    device_meta: '+32 ••• ••• •78 - expire dans {time}',
     device_status: 'Actif',
     otp_label: 'Code à 6 chiffres',
     otp_hint: 'Code non reçu ?',
@@ -136,7 +131,7 @@ function t(path) {
 }
 
 function applyTranslations() {
-  // simple mapping of selectors to translation keys
+
   const map = [
     ['.brand-tagline', 'brand_tagline'],
     ['.hero-label', 'hero_label'],
@@ -170,17 +165,14 @@ function applyTranslations() {
     el.textContent = t(key);
   });
 
-  // step labels (three nodes)
   const stepLabels = document.querySelectorAll('.step-node__label');
   if (stepLabels[0]) stepLabels[0].textContent = t('step_label_1');
   if (stepLabels[1]) stepLabels[1].textContent = t('step_label_2');
   if (stepLabels[2]) stepLabels[2].textContent = t('step_label_3');
 
-  // toggle pwd aria
   const toggle = DOMSelectors.togglePwd();
   if (toggle) toggle.setAttribute('aria-label', t('toggle_pwd_aria'));
 
-  // device meta (contains time element)
   const devMeta = document.querySelector('.device-card__meta');
   if (devMeta) {
     const timeEl = devMeta.querySelector('#countdown');
@@ -188,14 +180,12 @@ function applyTranslations() {
     devMeta.innerHTML = t('device_meta').replace('{time}', `<time id="countdown">${timeText}</time>`);
   }
 
-  // update langToggle label (show flag + code)
   const lt = DOMSelectors.langToggle();
   if (lt) {
     lt.innerHTML = LANG === 'en' ? '🇬🇧 EN' : '🇫🇷 FR';
     lt.setAttribute('aria-label', LANG === 'en' ? 'Switch language to French' : 'Passer en anglais');
   }
 
-  // update STEP_CONFIG texts so StepManager shows correct language
   STEP_CONFIG[1].eyebrow = '';
   STEP_CONFIG[1].title = t('form_title');
   STEP_CONFIG[1].sub = t('form_sub');
@@ -222,7 +212,7 @@ function setLanguage(lang) {
       LANG = lang;
       localStorage.setItem('lang', lang);
       applyTranslations();
-      // allow browser paint then remove fade classes to show fade-in
+
       requestAnimationFrame(() => {
         lt.classList.remove('fade-out');
         if (panel) panel.classList.remove('lang-fade');
@@ -235,7 +225,6 @@ function setLanguage(lang) {
   }
 }
 
-/* SVG icons */
 const ICON_EYE_OPEN = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>`;
 const ICON_EYE_SHUT = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
   <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
@@ -243,10 +232,9 @@ const ICON_EYE_SHUT = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-1
 const ICON_CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
   <path d="M20 6L9 17l-5-5"/></svg>`;
 
-/* 2. FORM VALIDATOR — Responsabilité unique : validation */
 const FormValidator = {
   isIbanValid(value) {
-    // Accept any non-empty IBAN-like string (frontend check only)
+
     return value.replace(/\s/g, '').length >= 8;
   },
 
@@ -263,7 +251,6 @@ const FormValidator = {
   },
 };
 
-/* 3. UI MANAGER — Responsabilité unique : mise à jour du DOM */
 const UIManager = {
   setFeedback(element, type, message) {
     element.className = `feedback feedback--${type}`;
@@ -313,7 +300,6 @@ const UIManager = {
   },
 };
 
-/* 4. OTP HANDLER — Responsabilité unique : gestion OTP */
 const OTPHandler = {
   init() {
     const boxes = DOMSelectors.otpBoxes();
@@ -365,7 +351,6 @@ const OTPHandler = {
   },
 };
 
-/* 5. TIMER — Responsabilité unique : compte à rebours */
 const Timer = {
   _intervalId: null,
   _seconds: 300,
@@ -401,27 +386,16 @@ const Timer = {
   },
 };
 
-/* 6. AUTH SERVICE — Appels API (simulés côté frontend) */
 const AuthService = {
-  /**
-   * POST /api/auth/login
-   * @param {string} iban
-   * @param {string} password
-   * @returns {Promise<{success: boolean}>}
-   */
+
   async login(iban, password) {
-    // Simple mock for frontend: simulate network delay
+
     await this._delay(800);
     return { success: FormValidator.isIbanValid(iban) && FormValidator.isPasswordValid(password) };
   },
 
-  /**
-   * POST /api/auth/verify-otp
-   * @param {string} code
-   * @returns {Promise<{success: boolean}>}
-   */
   async verifyOtp(code) {
-    // Mock verification: accept any 6-digit numeric code (frontend-only)
+
     await this._delay(700);
     return { success: /^\d{6}$/.test(code) };
   },
@@ -429,7 +403,6 @@ const AuthService = {
   _delay: ms => new Promise(resolve => setTimeout(resolve, ms)),
 };
 
-/* 7. STEP MANAGER — Responsabilité unique : orchestration des étapes */
 const STEP_CONFIG = {
   1: {
     eyebrow: '',
@@ -461,12 +434,10 @@ const StepManager = {
     const lines   = DOMSelectors.stepLines();
     const config  = STEP_CONFIG[n];
 
-    /* Panneaux */
     steps.forEach((panel, i) => {
       panel.classList.toggle('step-panel--active', i + 1 === n);
     });
 
-    /* Nœuds + lignes */
     nodes.forEach((node, i) => {
       const step = i + 1;
       node.className = 'step-node' +
@@ -480,17 +451,14 @@ const StepManager = {
       line.classList.toggle('step-bar__line--filled', i + 1 < n);
     });
 
-    /* Header */
     UIManager.updateHeader(config.eyebrow, config.title, config.sub);
     UIManager.updateSecurityBadge(config.badge.text, config.badge.gold);
 
-    /* Masquer divider + session-info à l'étape 3 */
     const divider = document.querySelector('.panel-right__divider');
     const sessInfo = document.querySelector('.session-info');
     if (divider)  divider.style.display  = n === 3 ? 'none' : '';
     if (sessInfo) sessInfo.style.display = n === 3 ? 'none' : '';
 
-    /* Actions spécifiques par étape */
     if (n === 2) Timer.start();
     if (n === 3) this._onSuccess();
 
@@ -499,13 +467,12 @@ const StepManager = {
 
   _onSuccess() {
     setTimeout(() => {
-      // Redirige vers le tableau de bord (ajuster l'URL côté back-end)
+
       window.location.href = '/dashboard.html';
     }, 1200);
   },
 };
 
-/* 8. APP — Bootstrap : lie les événements aux modules */
 const App = {
   _attempts: 0,
   MAX_ATTEMPTS: 3,
@@ -515,16 +482,15 @@ const App = {
     this._bindStep2();
     this._bindIbanFormat();
     this._bindTogglePassword();
-    // language toggle
+
     const lt = DOMSelectors.langToggle();
     if (lt) {
       lt.addEventListener('click', () => setLanguage(LANG === 'en' ? 'fr' : 'en'));
     }
-    // apply initial translations
+
     applyTranslations();
   },
 
-  /* Étape 1 */
   _bindStep1() {
     DOMSelectors.loginForm().addEventListener('submit', async e => {
       e.preventDefault();
@@ -573,7 +539,6 @@ const App = {
     }
   },
 
-  /* Étape 2 */
   _bindStep2() {
     OTPHandler.init();
 
@@ -619,7 +584,6 @@ const App = {
     });
   },
 
-  /* Format IBAN */
   _bindIbanFormat() {
     DOMSelectors.iban().addEventListener('input', e => {
       const raw = e.target.value.replace(/\s/g, '').toUpperCase();
@@ -627,7 +591,6 @@ const App = {
     });
   },
 
-  /* Toggle password */
   _bindTogglePassword() {
     DOMSelectors.togglePwd().addEventListener('click', () => {
       UIManager.togglePasswordVisibility(
@@ -638,5 +601,4 @@ const App = {
   },
 };
 
-/* Point d'entrée */
 document.addEventListener('DOMContentLoaded', () => App.init());

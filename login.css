@@ -1,7 +1,5 @@
-
-
 :root {
-  /* Couleurs - Thème */
+
   --color-bg:           linear-gradient(180deg,#eaf4ff 0%,#f7fbff 100%);
   --color-surface:      #ffffff;
   --color-panel:        #ffffff;
@@ -9,24 +7,19 @@
   --color-border:       #e6eaee;
   --color-border-hi:    #d9dee4;
 
-  /* Couleur principale (subtile) */
   --color-primary:      #0a66c2;
   --color-primary-dim:  #145ea8;
   --color-primary-glow: rgba(10,102,194,0.08);
 
-  /* Texte */
   --color-text:         #0b1220;
   --color-muted:        #556277;
 
-  /* États */
   --color-success:      #52a07a;
   --color-danger:       #b85252;
 
-  /* Typographie */
   --font-sans:          system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   --font-mono:          'DM Mono', monospace;
 
-  /* Espacements */
   --space-xs:   4px;
   --space-sm:   8px;
   --space-md:   16px;
@@ -35,14 +28,11 @@
   --space-2xl:  48px;
   --space-3xl:  64px;
 
-  /* Transitions */
   --transition-fast: 0.2s ease;
   --transition-med:  0.35s ease;
   --transition-slow: 0.6s ease;
 }
 
-
-/* Reset */
 *,
 *::before,
 *::after {
@@ -79,10 +69,6 @@ button {
 
 svg { display: block; }
 
-
-/* Layout */
-
-/* ── Panneau gauche ── */
 .panel-left {
   position: relative;
   display: flex;
@@ -94,7 +80,6 @@ svg { display: block; }
   overflow: hidden;
 }
 
-/* Dégradé atmosphérique (subtil, tonalité bleu clair) */
 .panel-left::before {
   content: '';
   position: absolute;
@@ -106,7 +91,6 @@ svg { display: block; }
   z-index: 0;
 }
 
-/* Grille de fond */
 .panel-left::after {
   content: '';
   position: absolute;
@@ -122,7 +106,6 @@ svg { display: block; }
 
 .panel-left > * { position: relative; z-index: 1; }
 
-/* ── Panneau droit ── */
 .panel-right {
   background: var(--color-panel);
   display: flex;
@@ -133,13 +116,11 @@ svg { display: block; }
   overflow: hidden;
 }
 
-/* Smooth fade when switching language */
 .panel-right {
   transition: opacity .28s cubic-bezier(.2,.9,.2,1), transform .22s ease;
 }
 .panel-right.lang-fade { opacity: 0.06; transform: translateY(-6px); }
 
-/* Ligne dorée en haut */
 .panel-right::before {
   content: '';
   position: absolute;
@@ -150,8 +131,6 @@ svg { display: block; }
   background: linear-gradient(90deg, transparent 0%, var(--color-primary) 50%, transparent 100%);
 }
 
-
-/* Brand */
 .brand {
   display: flex;
   align-items: center;
@@ -204,8 +183,6 @@ svg { display: block; }
   color: var(--color-muted);
 }
 
-
-/* Hero */
 .hero { display: flex; flex-direction: column; gap: var(--space-lg); margin: auto 0; align-items: center; text-align: center; }
 
 .hero-label {
@@ -248,8 +225,6 @@ svg { display: block; }
   letter-spacing: 0.025em;
 }
 
-
-/* Statuts */
 .panel-left__footer { display: flex; flex-direction: column; gap: var(--space-sm); }
 
 .status-list { display: flex; flex-direction: column; gap: var(--space-sm); }
@@ -272,8 +247,6 @@ svg { display: block; }
   box-shadow: 0 0 6px var(--color-success);
 }
 
-
-/* Ticker */
 .ticker {
   position: absolute;
   bottom: 0;
@@ -336,8 +309,6 @@ svg { display: block; }
 .ticker__change--up   { color: var(--color-success); font-size: 10px; }
 .ticker__change--down { color: var(--color-danger);  font-size: 10px; }
 
-
-/* Coins décoratifs */
 .panel-right__corners { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 
 .corner {
@@ -354,8 +325,6 @@ svg { display: block; }
 .corner--bl { bottom: 18px; left: 18px;  border-width: 0 0 1.5px 1.5px; }
 .corner--br { bottom: 18px; right: 18px; border-width: 0 1.5px 1.5px 0; }
 
-
-/* Carte d'authentification */
 .auth-card {
   position: relative;
   z-index: 1;
@@ -369,8 +338,6 @@ svg { display: block; }
 
 .auth-card::before { content: none; }
 
-
-/* Barre de progression */
 .step-bar {
   display: flex;
   align-items: center;
@@ -410,7 +377,6 @@ svg { display: block; }
   transition: color var(--transition-fast);
 }
 
-/* États de l'étape */
 .step-node--active .step-node__circle {
   border-color: var(--color-primary);
   color: var(--color-primary);
@@ -427,7 +393,6 @@ svg { display: block; }
 
 .step-node--done .step-node__label { color: var(--color-success); }
 
-/* Ligne de connexion */
 .step-bar__line {
   flex: 1;
   height: 1px;
@@ -450,8 +415,6 @@ svg { display: block; }
 
 .step-bar__line--filled::after { width: 100%; }
 
-
-/* En-tête formulaire */
 .form-header {
   margin-bottom: var(--space-lg);
   padding-bottom: var(--space-lg);
@@ -495,8 +458,6 @@ svg { display: block; }
   line-height: 1.7;
 }
 
-
-/* Badge sécurité */
 .security-badge {
   display: inline-flex;
   align-items: center;
@@ -525,8 +486,6 @@ svg { display: block; }
   50%       { opacity: 0.3; }
 }
 
-
-/* Panneau d'étape */
 .step-panel { display: none; animation: step-fade-in 0.3s ease; }
 .step-panel--active { display: block; }
 
@@ -535,8 +494,6 @@ svg { display: block; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-
-/* Champ de formulaire */
 .field { margin-bottom: var(--space-md); }
 
 .field__label {
@@ -607,8 +564,6 @@ svg { display: block; }
 
 .field__toggle-pwd:hover { color: var(--color-text); }
 
-
-/* Attempts bar */
 .attempts-bar {
   display: flex;
   align-items: center;
@@ -635,8 +590,6 @@ svg { display: block; }
   border-color: var(--color-danger);
 }
 
-
-/* Options formulaire */
 .form-options {
   display: flex;
   align-items: center;
@@ -687,13 +640,8 @@ svg { display: block; }
 
 .link-muted:hover { color: var(--color-primary); }
 
-/* Hide ticker for a more sober layout */
 .ticker { display: none; }
 
-
-/* Boutons */
-
-/* Primaire */
 .btn-primary {
   width: 100%;
   padding: 12px 16px;
@@ -750,7 +698,6 @@ svg { display: block; }
 .btn-primary__spinner { display: none; }
 .btn-primary__spinner--visible { display: block; }
 
-/* Ghost */
 .btn-ghost {
   width: 100%;
   padding: 11px;
@@ -768,8 +715,6 @@ svg { display: block; }
 
 .btn-ghost:hover { border-color: var(--color-gold-dim); color: var(--color-text); }
 
-
-/* Spinner */
 .btn-primary__spinner {
   width: 13px;
   height: 13px;
@@ -781,8 +726,6 @@ svg { display: block; }
 
 @keyframes spinner-rotate { to { transform: rotate(360deg); } }
 
-
-/* Feedback */
 .feedback {
   font-size: 10px;
   letter-spacing: 0.06em;
@@ -794,8 +737,6 @@ svg { display: block; }
 .feedback--error   { color: var(--color-danger); }
 .feedback--success { color: var(--color-success); }
 
-
-/* Carte device (OTP) */
 .device-card {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--color-border);
@@ -838,22 +779,24 @@ svg { display: block; }
   color: var(--color-success);
 }
 
-
-/* Saisie OTP */
 .otp-group {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-sm);
   margin-bottom: var(--space-sm);
+  width: 100%;
 }
 
 .otp-box {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
   background: var(--color-card);
   border: 1px solid var(--color-border);
+  border-radius: 6px;
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 28px;
-  font-weight: 300;
+  font-size: 24px;
+  font-weight: 400;
   text-align: center;
   padding: 12px 0;
   outline: none;
@@ -892,8 +835,6 @@ svg { display: block; }
 
 .otp-hint__resend:hover { color: #0a58b8; }
 
-
-/* Panneau succès */
 .success-panel {
   text-align: center;
   padding: var(--space-md) 0;
@@ -934,7 +875,6 @@ svg { display: block; }
   line-height: 1.8;
 }
 
-/* Responsive: tablet and mobile adjustments */
 @media (max-width: 900px) {
   html { font-size: 15px; }
   body {
@@ -1006,8 +946,6 @@ svg { display: block; }
   color: var(--color-muted);
 }
 
-
-/* Bas panneau droit */
 .panel-right__divider {
   position: relative;
   z-index: 1;
@@ -1063,7 +1001,6 @@ svg { display: block; }
 
 .panel-right__footer .link-muted { color: var(--color-gold-dim); }
 
-/* Language switch button (top-right) */
 .lang-switch {
   position: absolute;
   top: 16px;
@@ -1086,5 +1023,4 @@ svg { display: block; }
 .lang-switch:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(10,102,194,0.09); }
 .lang-switch:focus { outline: 2px solid rgba(10,102,194,0.12); outline-offset: 2px; }
 
-/* fade-out helper used when switching language */
 .lang-switch.fade-out { opacity: 0; transform: translateY(-4px) scale(.97); }
