@@ -9,10 +9,11 @@ const state = {
 const el = {
   clientSelect: document.getElementById('clientSelect'),
   clientHeading: document.getElementById('clientHeading'),
+  accountSummary: document.getElementById('accountSummary'),
   totalBalance: document.getElementById('totalBalance'),
   accountsGrid: document.getElementById('accountsGrid'),
   selectedIbanLabel: document.getElementById('selectedIbanLabel'),
-  transferSourceLabel: document.getElementById('transferSourceLabel'),
+  cashIbanLabel: document.getElementById('cashIbanLabel'),
   ibanSuggestions: document.getElementById('ibanSuggestions'),
   cashAmount: document.getElementById('cashAmount'),
   depositBtn: document.getElementById('depositBtn'),
@@ -40,7 +41,7 @@ function formatDate(isoString) {
 }
 
 function setFeedback(target, type, message) {
-  target.className = `feedback ${type}`;
+  target.className = type ? `feedback ${type}` : 'feedback';
   target.textContent = message;
 }
 
@@ -51,7 +52,7 @@ async function apiRequest(url, options = {}) {
   });
   const payload = await response.json();
   if (!response.ok) {
-    throw new Error(payload.message || `Erreur HTTP ${response.status}`);
+    throw new Error(payload.message || `HTTP ${response.status}`);
   }
   return payload;
 }
@@ -76,9 +77,11 @@ async function loadClients() {
 
 async function loadClient(clientId) {
   state.activeClient = await apiRequest(`/api/clients/${clientId}`);
-  el.clientHeading.textContent = `${state.activeClient.firstName} ${state.activeClient.lastName} (#${state.activeClient.id})`;
-
   const accounts = state.activeClient.accounts || [];
+
+  el.clientHeading.textContent = `${state.activeClient.firstName} ${state.activeClient.lastName}`;
+  el.accountSummary.textContent = `Client #${state.activeClient.id} - ${accounts.length} compte${accounts.length > 1 ? 's' : ''}`;
+
   const total = accounts.reduce((sum, acc) => sum + Number(acc.balance), 0);
   el.totalBalance.textContent = formatCurrency(total);
 
@@ -94,29 +97,28 @@ function renderAccounts(accounts) {
   el.accountsGrid.innerHTML = '';
 
   accounts.forEach(acc => {
-    const card = document.createElement('article');
-    card.className = `account-card ${acc.iban === state.selectedIban ? 'active' : ''}`;
+    const row = document.createElement('div');
+    row.className = `account-row ${acc.iban === state.selectedIban ? 'active' : ''}`;
 
     const isSavings = acc.accountType === 'SAVINGS';
     const metaText = isSavings
-      ? `Taux : ${(Number(acc.interestRate) * 100).toFixed(2)}%`
-      : `Découvert max : ${formatCurrency(acc.overdraftLimit)}`;
+      ? `Taux ${(Number(acc.interestRate) * 100).toFixed(2)}%`
+      : `Découvert max ${formatCurrency(acc.overdraftLimit)}`;
 
-    card.innerHTML = `
-      <div class="account-head">
-        <span class="tag ${isSavings ? 'savings' : ''}">${isSavings ? 'Épargne' : 'Courant'}</span>
-        <span>Créé le ${acc.createdAt}</span>
+    row.innerHTML = `
+      <div>
+        <div class="account-type">${isSavings ? 'Épargne' : 'Courant'}</div>
+        <div class="account-iban">${acc.iban}</div>
+        <div class="account-meta">${metaText} - ouvert le ${acc.createdAt}</div>
       </div>
-      <div class="account-balance">${formatCurrency(acc.balance)}</div>
-      <div class="account-iban">${acc.iban}</div>
-      <div class="account-meta">
-        <span>${metaText}</span>
-        ${isSavings ? '<button type="button" class="btn-mini">Appliquer intérêts</button>' : ''}
+      <div class="account-right">
+        <div class="account-balance">${formatCurrency(acc.balance)}</div>
+        ${isSavings ? '<button type="button" class="btn-inline">Appliquer intérêts</button>' : ''}
       </div>
     `;
 
-    card.addEventListener('click', async e => {
-      if (e.target.classList.contains('btn-mini')) {
+    row.addEventListener('click', async e => {
+      if (e.target.classList.contains('btn-inline')) {
         e.stopPropagation();
         await handleApplyInterest(acc.iban, e.target);
         return;
@@ -126,16 +128,17 @@ function renderAccounts(accounts) {
       await loadTransactions();
     });
 
-    el.accountsGrid.appendChild(card);
+    el.accountsGrid.appendChild(row);
   });
 
-  el.selectedIbanLabel.textContent = state.selectedIban || '-';
-  el.transferSourceLabel.textContent = state.selectedIban || '-';
+  const activeText = state.selectedIban || '-';
+  el.selectedIbanLabel.textContent = activeText;
+  el.cashIbanLabel.textContent = activeText;
 }
 
 async function loadTransactions() {
   if (!state.selectedIban) {
-    el.txTableBody.innerHTML = '<tr><td colspan="5" class="empty">Aucun compte sélectionné.</td></tr>';
+    el.txTableBody.innerHTML = '<tr><td colspan="5" class="empty">Aucune opération.</td></tr>';
     el.txCount.textContent = '0 opération';
     return;
   }
@@ -144,16 +147,16 @@ async function loadTransactions() {
   el.txCount.textContent = `${transactions.length} opération${transactions.length > 1 ? 's' : ''}`;
 
   if (transactions.length === 0) {
-    el.txTableBody.innerHTML = '<tr><td colspan="5" class="empty">Aucune transaction enregistrée.</td></tr>';
+    el.txTableBody.innerHTML = '<tr><td colspan="5" class="empty">Aucune opération.</td></tr>';
     return;
   }
 
   el.txTableBody.innerHTML = transactions.map(tx => `
     <tr>
       <td>${formatDate(tx.timestamp)}</td>
-      <td><span class="tag ${tx.type === 'DEPOSIT' ? 'savings' : ''}">${tx.type}</span></td>
-      <td class="mono">${tx.sourceIban || '-'}</td>
-      <td class="mono">${tx.targetIban || '-'}</td>
+      <td>${tx.type}</td>
+      <td>${tx.sourceIban || '-'}</td>
+      <td>${tx.targetIban || '-'}</td>
       <td class="num">${formatCurrency(tx.amount)}</td>
     </tr>
   `).join('');
@@ -162,7 +165,7 @@ async function loadTransactions() {
 async function handleCashOperation(kind) {
   const amount = Number(el.cashAmount.value);
   if (!state.selectedIban || !amount || amount <= 0) {
-    setFeedback(el.cashFeedback, 'error', 'Veuillez saisir un montant strictement positif.');
+    setFeedback(el.cashFeedback, 'error', 'Montant invalide.');
     return;
   }
 
@@ -190,7 +193,7 @@ async function handleApplyInterest(iban, button) {
   button.disabled = true;
   try {
     await apiRequest(`/api/accounts/${encodeURIComponent(iban)}/apply-interest`, { method: 'POST' });
-    setFeedback(el.cashFeedback, 'success', `Intérêts appliqués sur ${iban}.`);
+    setFeedback(el.cashFeedback, 'success', 'Intérêts appliqués.');
     await loadClient(state.activeClient.id);
   } catch (err) {
     setFeedback(el.cashFeedback, 'error', err.message);
@@ -208,7 +211,7 @@ el.transferForm.addEventListener('submit', async e => {
   const amount = Number(el.transferAmount.value);
 
   if (!state.selectedIban || !targetIban || !amount || amount <= 0) {
-    setFeedback(el.transferFeedback, 'error', 'Veuillez renseigner un IBAN destinataire et un montant valide.');
+    setFeedback(el.transferFeedback, 'error', 'IBAN et montant requis.');
     return;
   }
 
@@ -225,7 +228,7 @@ el.transferForm.addEventListener('submit', async e => {
       }),
     });
     el.transferAmount.value = '';
-    setFeedback(el.transferFeedback, 'success', 'Virement validé et enregistré.');
+    setFeedback(el.transferFeedback, 'success', 'Virement enregistré.');
     await loadClient(state.activeClient.id);
   } catch (err) {
     setFeedback(el.transferFeedback, 'error', err.message);
@@ -247,7 +250,7 @@ el.logoutBtn.addEventListener('click', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   loadClients().catch(err => {
-    el.clientHeading.textContent = 'Erreur de connexion au serveur';
-    setFeedback(el.cashFeedback, 'error', err.message);
+    el.clientHeading.textContent = 'Erreur serveur';
+    setFeedback(el.transferFeedback, 'error', err.message);
   });
 });

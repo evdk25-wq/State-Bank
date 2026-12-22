@@ -1,243 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>State Bank - Secure Access</title>
+  <title>State Bank - Connexion</title>
   <link rel="stylesheet" href="css/login.css" />
 </head>
 <body>
-  <button id="langToggle" class="lang-switch" aria-label="Switch language">🇬🇧 EN</button>
-
-<aside class="panel-left">
-
-  <header class="brand">
-    <div class="brand-mark" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polygon points="11,1 21,6.5 21,15.5 11,21 1,15.5 1,6.5" stroke="currentColor" stroke-width="1.2" fill="none"/>
-        <polygon points="11,5 17,8.5 17,15 11,18.5 5,15 5,8.5" fill="rgba(10,102,194,.08)" stroke="currentColor" stroke-width=".6"/>
-        <circle cx="11" cy="11" r="2" fill="currentColor"/>
-      </svg>
-    </div>
-    <div class="brand-text">
-      <span class="brand-name">State <strong>Bank</strong></span>
-      <span class="brand-tagline">Online services</span>
-    </div>
-  </header>
-
-  <section class="hero">
-    <p class="hero-label">Customer area</p>
-    <h1 class="hero-title">Secure access to your accounts</h1>
-    <p class="hero-desc">View your accounts and make transactions securely.</p>
-  </section>
-
-  <div class="ticker" aria-label="Real-time market data">
-    <span class="ticker__label">Markets</span>
-    <div class="ticker__viewport">
-      <ul class="ticker__track" id="tickerTrack">
-        <li class="ticker__item"><span class="ticker__sym">S&amp;P 500</span><span class="ticker__price">7 609,78</span><span class="ticker__change ticker__change--up">▲ +0,13%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">NASDAQ</span><span class="ticker__price">27 093,90</span><span class="ticker__change ticker__change--up">▲ +0,03%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">DOW JONES</span><span class="ticker__price">51 307,79</span><span class="ticker__change ticker__change--up">▲ +0,45%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">NVDA</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--up">▲ +6,00%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">GOOGL</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--down">▼ -3,90%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">MCHP</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--up">▲ +12,00%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">HPE</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--up">▲ +10,20%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">BTC/USD</span><span class="ticker__price">68 995</span><span class="ticker__change ticker__change--down">▼ -3,25%</span></li>
-        <li class="ticker__item"><span class="ticker__sym">WTI CRUDE</span><span class="ticker__price">$91,04</span><span class="ticker__change ticker__change--down">▼ -1,22%</span></li>
-
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">S&amp;P 500</span><span class="ticker__price">7 609,78</span><span class="ticker__change ticker__change--up">▲ +0,13%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">NASDAQ</span><span class="ticker__price">27 093,90</span><span class="ticker__change ticker__change--up">▲ +0,03%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">DOW JONES</span><span class="ticker__price">51 307,79</span><span class="ticker__change ticker__change--up">▲ +0,45%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">NVDA</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--up">▲ +6,00%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">GOOGL</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--down">▼ -3,90%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">MCHP</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--up">▲ +12,00%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">HPE</span><span class="ticker__price">-</span><span class="ticker__change ticker__change--up">▲ +10,20%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">BTC/USD</span><span class="ticker__price">68 995</span><span class="ticker__change ticker__change--down">▼ -3,25%</span></li>
-        <li class="ticker__item" aria-hidden="true"><span class="ticker__sym">WTI CRUDE</span><span class="ticker__price">$91,04</span><span class="ticker__change ticker__change--down">▼ -1,22%</span></li>
-      </ul>
-    </div>
-  </div>
-
-</aside>
-
-<main class="panel-right">
-
-  <div class="panel-right__corners" aria-hidden="true">
-    <span class="corner corner--tl"></span>
-    <span class="corner corner--tr"></span>
-    <span class="corner corner--bl"></span>
-    <span class="corner corner--br"></span>
-  </div>
-
-  <div class="auth-card">
-
-    <nav class="step-bar" aria-label="Authentication steps">
-      <div class="step-node step-node--active" id="sn1">
-        <div class="step-node__circle" id="sc1">1</div>
-        <span class="step-node__label">Credentials</span>
-      </div>
-      <div class="step-bar__line" id="sl1"></div>
-      <div class="step-node" id="sn2">
-        <div class="step-node__circle" id="sc2">2</div>
-        <span class="step-node__label">2FA verification</span>
-      </div>
-      <div class="step-bar__line" id="sl2"></div>
-      <div class="step-node" id="sn3">
-        <div class="step-node__circle" id="sc3">3</div>
-        <span class="step-node__label">Access</span>
-      </div>
-    </nav>
-
-    <header class="form-header">
-      <p class="form-header__eyebrow" id="formEyebrow"></p>
-        <h2 class="form-header__title" id="formTitle">Credentials</h2>
-        <p class="form-header__sub" id="formSub"></p>
+  <main class="box">
+    <header class="top">
+      <span class="title">State Bank</span>
+      <button id="langToggle" class="lang-btn" type="button">FR</button>
     </header>
 
-    <section class="step-panel step-panel--active" id="step1" aria-label="Step 1: Credentials">
+    <h1 id="formTitle">Connexion</h1>
+
+    <section class="step-panel step-panel--active" id="step1">
       <form id="loginForm" novalidate>
-
         <div class="field">
-          <label class="field__label" for="iban">Customer number / IBAN</label>
-          <div class="field__wrap">
-            <input
-              class="field__input"
-              type="text"
-              id="iban"
-              name="iban"
-              placeholder="FR76 ... or Customer ID (e.g. 1)"
-              maxlength="34"
-              autocomplete="off"
-              spellcheck="false"
-              aria-describedby="fb1"
-            />
-            <svg class="field__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="1"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
+          <label for="iban" data-i18n="iban_label">Numéro client ou IBAN</label>
+          <input class="input" type="text" id="iban" name="iban" maxlength="34" autocomplete="username" spellcheck="false" />
         </div>
 
         <div class="field">
-          <label class="field__label" for="password">Password</label>
-          <div class="field__wrap">
-            <input
-              class="field__input"
-              type="password"
-              id="password"
-              name="password"
-              placeholder="••••••••••••"
-              autocomplete="current-password"
-              aria-describedby="fb1"
-            />
-            <svg class="field__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-            </svg>
-            <button type="button" class="field__toggle-pwd" id="togglePwd" aria-label="Show password">
-              <svg id="eyeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
+          <div class="label-row">
+            <label for="password" data-i18n="password_label">Mot de passe</label>
+            <button type="button" class="link-btn" id="togglePwd" data-i18n="show_pwd">Afficher</button>
           </div>
+          <input class="input" type="password" id="password" name="password" autocomplete="current-password" />
         </div>
 
-        <div class="attempts-bar" aria-live="polite">
-          <span class="attempts-bar__label">Attempts remaining</span>
-          <div class="attempts-bar__dots">
-            <span class="attempt-dot" id="d1"></span>
-            <span class="attempt-dot" id="d2"></span>
-            <span class="attempt-dot" id="d3"></span>
-          </div>
-        </div>
-
-        <div class="form-options">
-          <label class="checkbox-label">
-            <input class="checkbox-label__input" type="checkbox" id="remember" />
-            <span class="checkbox-label__box" aria-hidden="true">
-              <svg width="8" height="8" viewBox="0 0 10 10" fill="none">
-                <path d="M1.5 5L4 7.5L8.5 2.5" stroke="#08090b" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </span>
-            Keep me signed in
-          </label>
-          <a href="#" class="link-muted">Forgot password?</a>
-        </div>
-
-        <button class="btn-primary" id="btn1" type="submit">
-          <span class="btn-primary__text" id="btn1Text">Sign in</span>
-          <span class="btn-primary__spinner" id="spin1" aria-hidden="true"></span>
-          <svg class="btn-primary__arrow" id="btn1Arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
+        <button class="btn" id="btn1" type="submit">
+          <span id="btn1Text" data-i18n="btn_continue">Continuer</span>
         </button>
 
-        <p class="feedback" id="fb1" role="alert" aria-live="assertive"></p>
-
+        <p class="feedback" id="fb1" role="alert"></p>
       </form>
     </section>
 
-    <section class="step-panel" id="step2" aria-label="Step 2: OTP verification">
-
-      <div class="device-card">
-        <div class="device-card__icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1"/>
-          </svg>
-        </div>
-        <div class="device-card__info">
-          <p class="device-card__name">Code sent by SMS</p>
-          <p class="device-card__meta">+32 ••• ••• •78 - expires in <time id="countdown">05:00</time></p>
-        </div>
-        <span class="device-card__status">Active</span>
+    <section class="step-panel" id="step2">
+      <div class="otp-meta">
+        <span data-i18n="otp_label">Code 2FA</span>
+        <time id="countdown">05:00</time>
       </div>
 
-      <div class="field">
-        <label class="field__label">6-digit code</label>
-        <div class="otp-group" role="group" aria-label="Code OTP à 6 chiffres">
-          <input class="otp-box" type="tel" id="o1" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Chiffre 1"/>
-          <input class="otp-box" type="tel" id="o2" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Chiffre 2"/>
-          <input class="otp-box" type="tel" id="o3" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Chiffre 3"/>
-          <input class="otp-box" type="tel" id="o4" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Chiffre 4"/>
-          <input class="otp-box" type="tel" id="o5" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Chiffre 5"/>
-          <input class="otp-box" type="tel" id="o6" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="Chiffre 6"/>
-        </div>
-        <p class="otp-hint">Didn't receive a code? <button type="button" class="otp-hint__resend" id="resendBtn">Resend</button></p>
+      <div class="otp-group">
+        <input class="otp-box" type="tel" id="o1" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+        <input class="otp-box" type="tel" id="o2" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+        <input class="otp-box" type="tel" id="o3" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+        <input class="otp-box" type="tel" id="o4" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+        <input class="otp-box" type="tel" id="o5" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
+        <input class="otp-box" type="tel" id="o6" maxlength="1" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" />
       </div>
 
-      <button class="btn-primary" id="btn2" type="button">
-        <span class="btn-primary__text" id="btn2Text">Verify</span>
-        <span class="btn-primary__spinner" id="spin2" aria-hidden="true"></span>
+      <button class="btn" id="btn2" type="button">
+        <span id="btn2Text" data-i18n="btn_verify">Vérifier</span>
       </button>
-      <button class="btn-ghost" id="btnBack" type="button">← Back</button>
 
-      <p class="feedback" id="fb2" role="alert" aria-live="assertive"></p>
-
-    </section>
-
-    <section class="step-panel" id="step3" aria-label="Step 3: Access granted">
-      <div class="success-panel">
-        <div class="success-panel__icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-            <path d="M20 6L9 17l-5-5"/>
-          </svg>
-        </div>
-        <h3 class="success-panel__title">Identity verified</h3>
-        <p class="success-panel__sub">Two-factor authentication successful.<br/>Redirecting to your dashboard…</p>
-        <div class="redirect-bar" aria-hidden="true">
-          <div class="redirect-bar__fill"></div>
-        </div>
-        <p class="redirect-label">Loading dashboard</p>
+      <div class="actions-row">
+        <button class="link-btn" id="btnBack" type="button" data-i18n="btn_back">Retour</button>
+        <button class="link-btn" id="resendBtn" type="button" data-i18n="btn_resend">Renvoyer</button>
       </div>
+
+      <p class="feedback" id="fb2" role="alert"></p>
     </section>
 
-  </div>
+    <section class="step-panel" id="step3">
+      <p class="ok" data-i18n="verified_sub">Redirection...</p>
+    </section>
+  </main>
 
-    <footer class="panel-right__footer">
-    <span>© 2026 State Bank S.A.</span>
-    <a href="#" class="link-muted">Legal</a>
-  </footer>
-
-</main>
-
-<script src="js/login.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>
