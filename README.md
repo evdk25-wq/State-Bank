@@ -2,7 +2,9 @@
 
 Banking simulator built with Java 21 and Spring Boot. At startup, it seeds 100 mock clients with current/savings accounts and transaction histories in memory, then exposes them through a REST API and a vanilla JS interface.
 
-![State Bank preview](StateBank.png)
+![State Bank dashboard](StateBank.png)
+
+![State Bank login](StateBank-login.png)
 
 ## Stack
 
